@@ -13,10 +13,12 @@
 ## Design direction
 Modern Indian creative studio. Primary #5942A8; secondary #C69A45; background #FAF9F7; surface #FFFFFF; text #24212B; muted #77727E; error #C43D4B. 8dp spacing grid; 48dp targets; verify Devanagari shaping and asset/font licences.
 
-## Repository and status
+## Repository and verified progress
 - Repository: https://github.com/nxtmafia229-ship-it/Craft-card
 - Default branch: main. Admin/push access confirmed.
-- Initial PRD committed at docs/PRD.md and read back successfully.
-- Remaining planning docs are being added directly to main; branch creation previously returned 403.
-- Earlier environment inspection found Java 21 but no Android SDK, Gradle wrapper/install, emulator or ADB. Recheck before implementation.
+- Six planning docs committed: docs/PRD.md, docs/TRD.md, docs/APP_FLOW.md, docs/UI_UX.md, docs/DATABASE_SCHEMA.md, docs/IMPLEMENTATION_PLAN.md.
+- Control files committed: TASK.md, MEMORY.md and CHANGELOG.md.
+- All nine files were fetched back successfully after commit.
+- Initial PRD commit: 5113482f9edc7cd6a24dc91fe40376c750d78919.
+- Current runtime recheck: Java 21 present; ANDROID_HOME and ANDROID_SDK_ROOT unset; Gradle and ADB executables not found.
 - No Android source, build, APK or tests are claimed completed.
