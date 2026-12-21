@@ -17,27 +17,19 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: "12266719"
+          accept-android-sdk-licenses: true
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Locate Android SDK command-line tools
-        id: android
-        shell: bash
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)"
-          if [ -z "$SDKMANAGER" ]; then
-            echo "sdkmanager not found under $ANDROID_HOME/cmdline-tools"
-            find "$ANDROID_HOME" -maxdepth 4 -type f -name sdkmanager -print || true
-            exit 1
-          fi
-          echo "sdkmanager=$SDKMANAGER" >> "$GITHUB_OUTPUT"
-          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-      - name: Accept Android SDK licences
-        run: yes | "${{ steps.android.outputs.sdkmanager }}" --licenses
-      - name: Install Android platform
-        run: "${{ steps.android.outputs.sdkmanager }}" --install "platforms;android-35" "build-tools;35.0.0"
       - name: Run unit tests
         run: gradle testDebugUnitTest
       - name: Build debug APK
