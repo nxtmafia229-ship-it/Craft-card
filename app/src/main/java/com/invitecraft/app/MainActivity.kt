@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
   }) { padding ->
    when {
     picker -> OccasionPicker(Modifier.padding(padding),{occasion=it;picker=false},{picker=false})
-    occasion!=null -> PlaceholderPage("${occasion} Studio","Curated templates, bilingual greetings and custom colour palettes for ${occasion!!.lowercase()} celebrations are coming next.",{occasion=null},Modifier.padding(padding))
+    occasion!=null -> TemplateGallery(occasion!!,{occasion=null})
     tab=="My Designs" -> PlaceholderPage("My Designs","No saved drafts yet. Your invitation cards and exports will appear here.",{tab="Home"},Modifier.padding(padding))
     tab=="Settings" -> PlaceholderPage("Studio Preferences","Default card sizes, greeting languages and paper styles will be configurable here.",{tab="Home"},Modifier.padding(padding))
     else -> HomeScreen(Modifier.padding(padding),{picker=true},{occasion=it})
@@ -139,5 +139,56 @@ class MainActivity : ComponentActivity() {
   Text(title,style=MaterialTheme.typography.headlineMedium,color=Ink,fontWeight=FontWeight.Bold)
   Text(body,color=Muted,style=MaterialTheme.typography.bodyLarge)
   if(title=="My Designs") Button(onClick=onBack){Text("Create an invitation")}
+ }
+}
+
+@Composable private fun TemplateGallery(occasion:String,onBack:()->Unit) {
+ var query by rememberSaveable(occasion){mutableStateOf("")}
+ var style by rememberSaveable(occasion){mutableStateOf("All")}
+ var selected by rememberSaveable(occasion){mutableStateOf<String?>(null)}
+ val templates=com.invitecraft.core.InvitationTemplateCatalog.forOccasion(occasion).filter{(style=="All"||it.style==style)&&(query.isBlank()||it.name.contains(query,true))}
+ Column(Modifier.fillMaxSize().padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  TextButton(onClick=onBack){Text("‹ Back")}
+  Text(occasion+" Invitations",style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,color=Ink)
+  OutlinedTextField(query,{query=it},modifier=Modifier.fillMaxWidth(),singleLine=true,placeholder={Text("Search designs")})
+  Row(horizontalArrangement=Arrangement.spacedBy(5.dp)){listOf("All","Traditional","Royal","Floral","Modern","Minimal").forEach{FilterChip(selected=style==it,onClick={style=it},label={Text(it)})}}
+  if(selected!=null){
+   val item=templates.firstOrNull{it.id==selected}
+   if(item!=null){
+    Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Brush.linearGradient(listOf(Color(item.backgroundStart),Color(item.backgroundEnd)))),contentAlignment=Alignment.Center){
+     Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(12.dp),modifier=Modifier.padding(24.dp)){
+      Text("✦  ✧  ✦",color=Color(item.accent))
+      Text(item.headline,color=Color(item.accent),style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold,textAlign=TextAlign.Center)
+      Box(Modifier.width(90.dp).height(1.dp).background(Color(item.accent)))
+      Text(item.subtitle,color=Color.White,textAlign=TextAlign.Center)
+      Text("EDITABLE TEXT LAYOUT",color=Color(item.accent),style=MaterialTheme.typography.labelSmall)
+     }
+    }
+    Text(item.name+" • "+item.style+" • "+if(item.isPremium)"Premium" else "Free",color=Muted)
+    Button(onClick={},modifier=Modifier.fillMaxWidth()){Text("Use This Template")}
+    Text("Event details and editor are the next implementation milestone.",color=Muted)
+   }
+  }else{
+   LazyColumn(verticalArrangement=Arrangement.spacedBy(14.dp),contentPadding=PaddingValues(bottom=24.dp)){
+    items(templates){item->
+     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color.White).clickable{selected=item.id}.padding(10.dp)){
+      Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(14.dp)).background(Brush.linearGradient(listOf(Color(item.backgroundStart),Color(item.backgroundEnd)))),contentAlignment=Alignment.Center){
+       Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp),modifier=Modifier.padding(18.dp)){
+        Text("✦  ✧  ✦",color=Color(item.accent))
+        Text(item.headline,color=Color(item.accent),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.Bold,textAlign=TextAlign.Center)
+        Text(item.subtitle,color=Color.White,textAlign=TextAlign.Center)
+       }
+       Surface(Modifier.align(Alignment.TopEnd).padding(8.dp),shape=RoundedCornerShape(20.dp),color=if(item.isPremium)Color(0xFF3C284D) else Color.White){
+        Text(if(item.isPremium)"PREMIUM" else "FREE",Modifier.padding(horizontal=10.dp,vertical=5.dp),color=if(item.isPremium)Color(0xFFFFD98A) else Plum,style=MaterialTheme.typography.labelSmall)
+       }
+      }
+      Row(Modifier.fillMaxWidth().padding(top=10.dp),verticalAlignment=Alignment.CenterVertically){
+       Column(Modifier.weight(1f)){Text(item.name,color=Ink,fontWeight=FontWeight.SemiBold);Text(item.style+" • Editable layout",color=Muted,style=MaterialTheme.typography.bodySmall)}
+       Text("Preview ›",color=Plum)
+      }
+     }
+    }
+   }
+  }
  }
 }
