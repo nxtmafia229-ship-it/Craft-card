@@ -20,3 +20,11 @@ Modern Indian creative studio. Primary #5942A8; secondary #C69A45; background #F
 - CI run #1 (run ID 50763718794) was observed queued; no pass/fail result yet.
 - Local runtime: Java 21 present; Android SDK, Gradle and ADB absent.
 - No APK/build/test success claimed. Validator production implementation awaits observed RED test result per TDD.
+
+
+## AI Studio Home UI integration (2026-12-21)
+- Reviewed uploaded invitecraft-india.zip. It contains Compose Home UI, seven occasion categories, placeholder destinations, navigation chrome and a Robolectric Compose test.
+- The generated project had a different namespace/applicationId, compile/target SDK 37, AGP 9.1.1/Kotlin 2.4.21 and unused Firebase/Secrets wiring. These were not imported into the existing project.
+- Generated font files were excluded because font licence/provenance was not included in the ZIP. Existing app namespace/applicationId and SDK 35 remain authoritative.
+- Adapted the Home experience into the existing com.invitecraft.app MainActivity with local state navigation and added the title validator required by the committed test contract.
+- Remote CI verification is pending; no APK/build/test success claim until a new run completes.

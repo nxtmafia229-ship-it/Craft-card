@@ -4,10 +4,10 @@
 
 | ID | Task | Dependency | Output and verification | Status |
 |---|---|---|---|---|
-| IMP-001 | Inspect repository/toolchain | None | Repo tree and JDK/SDK/Gradle/device capability report | In progress |
-| IMP-002 | Kotlin/Compose scaffold | IMP-001 | Wrapper, app config and verified debug build | Blocked pending toolchain |
-| IMP-003 | Domain models and validation | IMP-002 | Model and validation tests | Planned |
-| IMP-004 | Navigation and design system | IMP-002 | Home, occasion, gallery, details and designs shells; navigation tests | Planned |
+| IMP-001 | Inspect repository/toolchain | None | Repo tree and JDK/SDK/Gradle/device capability report | Complete |
+| IMP-002 | Kotlin/Compose scaffold and Home UI | IMP-001 | Existing scaffold and adapted Home/occasion navigation; CI verification pending | In progress |
+| IMP-003 | Domain models and validation | IMP-002 | Invitation title validator implemented; test run pending | In progress |
+| IMP-004 | Home, occasion navigation and design system | IMP-002 | Home, seven occasions and My Designs/Settings placeholders added; verification pending | In progress |
 | IMP-005 | Original template catalogue | IMP-004 | Original/licensed metadata and preview assets | Planned |
 | IMP-006 | Event details and local persistence | IMP-003 | Room schema, repository and save/reopen/delete tests | Planned |
 | IMP-007 | Editor operations/history | IMP-003 | Text/style/layer operations and undo/redo tests | Planned |
